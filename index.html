@@ -22,16 +22,16 @@ h1{font-size:1.7rem;line-height:1.25}h2{font-size:1.2rem;margin-top:2rem}a{color
 
 <h2>Údaje, se kterými aplikace pracuje v telefonu</h2>
 <p>Názvy a adresy (BSSID) okolních sítí, síla signálu, údaje o vašem připojení (IP adresa, brána, DNS) a zařízení nalezená v místní síti (IP adresa, název, případně MAC adresa) se zobrazují jen na obrazovce. Po ukončení aplikace se neuchovávají.</p>
-<p>V telefonu zůstává uložené pouze nastavení vzhledu, oblíbené cíle pro ping a záznam o tom, že už aplikace žádala o oprávnění.</p>
+<p>V telefonu zůstává uložené pouze nastavení vzhledu, oblíbené cíle pro ping, stažený seznam výrobců s údajem o jeho poslední kontrole a záznam o tom, že už aplikace žádala o oprávnění.</p>
 
 <h2>Kdy se aplikace připojuje k internetu</h2>
-<p>Jen když použijete některou z těchto funkcí. Provozovatel cílového serveru při spojení vždy vidí vaši veřejnou IP adresu.</p>
+<p>Jen v těchto případech. Provozovatel cílového serveru při spojení vždy vidí vaši veřejnou IP adresu.</p>
 <ul>
 <li><strong>Speed test:</strong> měří se proti serveru speed.cloudflare.com společnosti Cloudflare. Přenášejí se jen náhodná testovací data. Viz <a href="https://www.cloudflare.com/privacypolicy/">zásady společnosti Cloudflare</a>.</li>
-<li><strong>Výrobce zařízení:</strong> když otevřete detail zařízení se známou MAC adresou, odešle se službě api.macvendors.com první polovina této adresy. Ta určuje výrobce, ne konkrétní zařízení. Viz <a href="https://macvendors.com/">macvendors.com</a>.</li>
+<li><strong>Seznam výrobců zařízení:</strong> výrobce se určuje podle seznamu uloženého v telefonu, MAC adresy se nikam neodesílají. Nejvýš jednou za měsíc si aplikace po otevření sama stáhne novější seznam z této stránky na GitHubu (bspoint.github.io). Pokud se stažení nepovede, zkusí to další den. Viz <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">zásady společnosti GitHub</a>.</li>
 <li><strong>Ping a traceroute:</strong> pakety jdou na cíl, který zadáte. Názvy se překládají pomocí DNS serveru vaší sítě.</li>
 </ul>
-<p>Spojení se servery Cloudflare a macvendors.com je šifrované (HTTPS). Žádné údaje se neprodávají ani nepoužívají k reklamě.</p>
+<p>Spojení se servery Cloudflare a GitHub je šifrované (HTTPS). Žádné údaje se neprodávají ani nepoužívají k reklamě.</p>
 
 <h2>Uchování a smazání údajů</h2>
 <p>Vývojář žádné údaje nemá, proto nemá co uchovávat ani mazat. Nastavení uložené v telefonu odstraníte odinstalováním aplikace nebo vymazáním jejích dat v nastavení Androidu.</p>
@@ -53,16 +53,16 @@ h1{font-size:1.7rem;line-height:1.25}h2{font-size:1.2rem;margin-top:2rem}a{color
 
 <h2>Data processed on your device</h2>
 <p>Names and addresses (BSSID) of nearby networks, signal strength, your connection details (IP address, gateway, DNS) and devices found on the local network (IP address, name and, where available, MAC address) are only shown on the screen. They are not kept after the app is closed.</p>
-<p>Only your appearance settings, favorite ping targets and a note that the app has already asked for permission are stored on the device.</p>
+<p>Only your appearance settings, favorite ping targets, the downloaded manufacturer list with the time of its last check and a note that the app has already asked for permission are stored on the device.</p>
 
 <h2>When the app connects to the internet</h2>
-<p>Only when you use one of the features below. The operator of the target server always sees your public IP address.</p>
+<p>Only in the cases below. The operator of the target server always sees your public IP address.</p>
 <ul>
 <li><strong>Speed test:</strong> uses the speed.cloudflare.com server operated by Cloudflare. Only random test data is transferred. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</li>
-<li><strong>Device manufacturer:</strong> when you open the details of a device with a known MAC address, the first half of that address is sent to api.macvendors.com. It identifies the manufacturer, not a specific device. See <a href="https://macvendors.com/">macvendors.com</a>.</li>
+<li><strong>Device manufacturer list:</strong> manufacturers are identified using a list stored on your device, MAC addresses are never sent. At most once a month, after you open the app, it automatically downloads a newer list from this site on GitHub (bspoint.github.io). If the download fails, it tries again the next day. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</li>
 <li><strong>Ping and traceroute:</strong> packets are sent to the target you enter. Names are resolved by your network's DNS server.</li>
 </ul>
-<p>Connections to Cloudflare and macvendors.com are encrypted (HTTPS). No data is sold or used for advertising.</p>
+<p>Connections to Cloudflare and GitHub are encrypted (HTTPS). No data is sold or used for advertising.</p>
 
 <h2>Data retention and deletion</h2>
 <p>The developer holds no data, so there is nothing to retain or delete. To remove the settings stored on your device, uninstall the app or clear its data in Android settings.</p>
