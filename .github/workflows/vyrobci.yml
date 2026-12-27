@@ -1,0 +1,33 @@
+# Jednou měsíčně obnoví seznam výrobců (vyrobci.gz) z veřejného registru IEEE.
+name: Aktualizace seznamu výrobců
+on:
+  schedule:
+    - cron: '17 4 2 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  aktualizace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stáhnout tabulky IEEE
+        run: |
+          mkdir "$RUNNER_TEMP/ieee"
+          for f in oui/oui.csv oui28/mam.csv oui36/oui36.csv; do
+            curl -sSL --fail --retry 3 --retry-delay 60 --max-time 180 -o "$RUNNER_TEMP/ieee/$(basename $f)" "http://standards-oui.ieee.org/$f"
+          done
+      - name: Vytvořit zmenšený seznam
+        run: java nastroje/Vyrobci.java "$RUNNER_TEMP/ieee" vyrobci.gz
+      - name: Zveřejnit, pokud se změnil
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- vyrobci.gz; then echo "Beze změny"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Aktualizace seznamu výrobců" -- vyrobci.gz
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
